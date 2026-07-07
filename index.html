@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>EJS Bird's Nest Enzyme | 燕宝菌酵素 - Ecological Biological Solutions</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&amp;family=Open+Sans:wght@400;600&amp;family=Inter:wght@600&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&amp;family=Montserrat:wght@100..900&amp;family=Open+Sans:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        .orange-cta {
+            background-color: #FF8C00;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .orange-cta:hover {
+            background-color: #E67E00;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 15px -3px rgba(255, 140, 0, 0.3);
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-error": "#ffffff",
+                        "inverse-surface": "#2d3130",
+                        "outline-variant": "#c3c6d1",
+                        "surface-dim": "#d7dbd9",
+                        "inverse-on-surface": "#eef1ef",
+                        "secondary-container": "#a0f399",
+                        "surface-tint": "#3a5f94",
+                        "on-secondary-fixed-variant": "#005312",
+                        "on-primary-fixed-variant": "#1f477b",
+                        "surface-variant": "#e0e3e1",
+                        "background": "#f7faf8",
+                        "surface-container-highest": "#e0e3e1",
+                        "on-tertiary-fixed": "#341100",
+                        "on-secondary-container": "#217128",
+                        "on-primary-container": "#799dd6",
+                        "on-secondary-fixed": "#002204",
+                        "inverse-primary": "#a7c8ff",
+                        "on-tertiary-fixed-variant": "#723610",
+                        "secondary": "#1b6d24",
+                        "on-primary": "#ffffff",
+                        "secondary-fixed": "#a3f69c",
+                        "on-surface-variant": "#43474f",
+                        "tertiary-container": "#592300",
+                        "surface-container": "#ebefed",
+                        "tertiary": "#381300",
+                        "primary-fixed-dim": "#a7c8ff",
+                        "error": "#ba1a1a",
+                        "surface-container-lowest": "#ffffff",
+                        "on-background": "#181c1b",
+                        "on-secondary": "#ffffff",
+                        "surface-container-high": "#e6e9e7",
+                        "on-tertiary": "#ffffff",
+                        "on-error-container": "#93000a",
+                        "primary-container": "#003366",
+                        "tertiary-fixed": "#ffdbca",
+                        "primary-fixed": "#d5e3ff",
+                        "on-tertiary-container": "#d8885c",
+                        "primary": "#001e40",
+                        "surface-container-low": "#f1f4f2",
+                        "error-container": "#ffdad6",
+                        "tertiary-fixed-dim": "#ffb690",
+                        "surface-bright": "#f7faf8",
+                        "secondary-fixed-dim": "#88d982",
+                        "surface": "#f7faf8",
+                        "on-primary-fixed": "#001b3c",
+                        "on-surface": "#181c1b",
+                        "outline": "#737780"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "section-gap-desktop": "120px",
+                        "margin-mobile": "20px",
+                        "section-gap-mobile": "64px",
+                        "gutter": "24px",
+                        "container-max": "1200px",
+                        "base": "8px"
+                    },
+                    "fontFamily": {
+                        "label-sm": ["Inter"],
+                        "body-lg": ["Open Sans"],
+                        "headline-md": ["Montserrat"],
+                        "display-lg-mobile": ["Montserrat"],
+                        "display-lg": ["Montserrat"],
+                        "body-md": ["Open Sans"]
+                    },
+                    "fontSize": {
+                        "label-sm": ["14px", {"lineHeight": "20px", "fontWeight": "600"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "display-lg-mobile": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                        "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+</head>
+<body class="bg-background text-on-surface font-body-md">
+<!-- TopNavBar -->
+<nav class="fixed top-0 w-full z-50 bg-surface/80 backdrop-blur-md shadow-sm">
+<div class="flex justify-between items-center max-w-container-max mx-auto px-gutter h-20">
+<div class="flex items-center gap-4">
+<img alt="EJS Enzyme Logo" class="h-12 w-auto" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAotJKIqcVvChcEUeekYSJ_UPvBf8RnCLeDGgiogn2qU7BBsDt7NS3wqmf6BN6-zeMV5-fwHVuR-sfZ0Qao40_T4IhkNf3XPW1itq7e-H96Gz-DnmdHK99b35ftqwbWT6_2OrtV-cJai2261JH1DULnTYJRhSRPaA3e8bjAqa6l4U0jpsC_5A1vb6pDB5s5p5H8EjNszKcEwMWz410q9PjxPP0iP0H98QRabHEv01R-jGtI86y5fGwwPBjbhf8pCC028c2u5KBaQKWQ"/>
+<span class="font-headline-md text-headline-md font-bold text-primary">EJS Enzyme</span>
+</div>
+<div class="hidden md:flex items-center gap-8">
+<a class="font-label-sm text-label-sm uppercase tracking-wide text-on-surface-variant hover:text-primary transition-colors" href="#science">Science</a>
+<a class="font-label-sm text-label-sm uppercase tracking-wide text-on-surface-variant hover:text-primary transition-colors" href="#benefits">Benefits</a>
+<a class="font-label-sm text-label-sm uppercase tracking-wide text-on-surface-variant hover:text-primary transition-colors" href="#testimonials">Testimonials</a>
+<a class="font-label-sm text-label-sm uppercase tracking-wide text-on-surface-variant hover:text-primary transition-colors" href="#video">Video</a>
+<a class="font-label-sm text-label-sm uppercase tracking-wide text-on-surface-variant hover:text-primary transition-colors" href="#pricing">Pricing</a>
+</div>
+<div class="flex items-center gap-4">
+<button class="font-label-sm text-label-sm uppercase tracking-wide px-4 py-2 rounded-lg border border-outline text-on-surface-variant hover:bg-surface-variant transition-all">CN/EN</button>
+<a class="font-label-sm text-label-sm uppercase tracking-wide px-6 py-2 bg-primary text-on-primary rounded-lg shadow-sm hover:opacity-90 transition-all cursor-pointer active:scale-95" href="#inquiry">Inquiry</a>
+</div>
+</div>
+</nav>
+<!-- Hero Section -->
+<header class="pt-20 min-h-screen flex items-center bg-white overflow-hidden">
+<div class="flex flex-col md:flex-row w-full h-full max-w-[1440px] mx-auto">
+<!-- Left: Environment -->
+<div class="md:w-1/2 relative min-h-[400px] md:min-h-0">
+<div class="absolute inset-0 bg-cover bg-center" style="background-image: url('https://lh3.googleusercontent.com/aida/AP1WRLt2mBKl7qfn2S-lJg-OA_sBwn_CyJchU1RBe3p1sn9EezOduf_vD1VZzwoaMi31NPRFVDG73yhJUiSgeKNgkE7Sms_KC3qYgPn1y7DnvqRtKC_HDMug5RNgL7Zl1DxW4dwuT_Y4BdASSAIzZdRgan_FP6RHfYSfci9fuTMQtEUSzt211Jn5M--rnE1V24YMxa5kmkPQoqrizHAOc4X7PUWocgACL0uuAlDzMSruX0cIcueiAwP1hGZGU3w_')"></div>
+<div class="absolute inset-0 bg-primary/10"></div>
+</div>
+<!-- Right: Product & Content -->
+<div class="md:w-1/2 flex flex-col justify-center px-gutter py-16 md:pl-16 bg-surface-container-lowest">
+<div class="relative z-10">
+<img alt="EJS Bird's Nest Enzyme Bottles" class="w-64 mb-8 drop-shadow-2xl" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBYjuD-v7hU2H_kKqcKrC9Sl_x3JJQXASWGpgceUydUnroZlcULRl0LynZCJIRpYhPhUX4kw5iF3YZPfOtJQm8f6xyeVAM9o7gHvHXlAjCRDJ5-LUHUPT9dEAgmHppIkVVfEw7E285RYRktARzXlb2VrCPVqn12zwmnmhQIUWB4V9L0aeY3qRy2L08TdelU9jp0-pyf9t2-28TyVIADqgFUmVZKBgpXIMofZzXEy6WyHojTOsGtlH7k5mPaIaojnPV3dGCgyHV40rEH"/>
+<h1 class="font-display-lg text-display-lg text-primary mb-4 leading-tight">
+                        燕屋建好了，<br/>
+<span class="text-secondary">燕子却不肯“入伙”？</span>
+</h1>
+<p class="font-headline-md text-headline-md text-on-surface-variant mb-8 font-normal">
+                        Transform Your Global Workflow with Biological Precision.
+                    </p>
+<div class="flex flex-wrap gap-4">
+<a class="orange-cta px-10 py-4 text-white font-bold rounded-xl text-lg flex items-center gap-2" href="https://wa.link/kgrch0" target="_blank">
+<span class="material-symbols-outlined">send</span>
+                            立即咨询 WhatsApp
+                        </a>
+<a class="px-10 py-4 border-2 border-primary text-primary font-bold rounded-xl text-lg hover:bg-primary/5 transition-all" href="#science">
+                            了解更多
+                        </a>
+</div>
+</div>
+</div>
+</div>
+</header>
+<!-- Pain Points -->
+<section class="py-section-gap-desktop bg-surface" id="science">
+<div class="max-w-container-max mx-auto px-gutter">
+<div class="text-center mb-16">
+<h2 class="font-display-lg text-display-lg text-primary mb-4">解决您的燕屋烦恼</h2>
+<div class="h-1 w-24 bg-secondary mx-auto"></div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+<!-- Card 1 -->
+<div class="glass-card p-8 rounded-2xl shadow-sm hover:shadow-md transition-all border-l-4 border-error">
+<div class="w-12 h-12 bg-error/10 text-error rounded-full flex items-center justify-center mb-6">
+<span class="material-symbols-outlined">fmd_bad</span>
+</div>
+<h3 class="font-headline-md text-headline-md mb-4 text-primary">痛点 1: 燕子来了就走?</h3>
+<p class="text-on-surface-variant leading-relaxed">环境气味不对，燕子无法产生安全感。燕宝菌能模拟自然生态，让燕子流连忘返，提高留房率。</p>
+</div>
+<!-- Card 2 -->
+<div class="glass-card p-8 rounded-2xl shadow-sm hover:shadow-md transition-all border-l-4 border-error">
+<div class="w-12 h-12 bg-error/10 text-error rounded-full flex items-center justify-center mb-6">
+<span class="material-symbols-outlined">warning</span>
+</div>
+<h3 class="font-headline-md text-headline-md mb-4 text-primary">痛点 2: 亚硝酸盐超标!</h3>
+<p class="text-on-surface-variant leading-relaxed">燕粪分解产生的有害气体直接导致燕窝亚硝酸盐超标。我们的酶技术能从源头降解有害物质。</p>
+</div>
+<!-- Card 3 -->
+<div class="glass-card p-8 rounded-2xl shadow-sm hover:shadow-md transition-all border-l-4 border-error">
+<div class="w-12 h-12 bg-error/10 text-error rounded-full flex items-center justify-center mb-6">
+<span class="material-symbols-outlined">dangerous</span>
+</div>
+<h3 class="font-headline-md text-headline-md mb-4 text-primary">痛点 3: 化学药剂喷洒?</h3>
+<p class="text-on-surface-variant leading-relaxed">传统化学喷剂残留大，严重影响燕窝品质。EJS 燕宝菌 100% 绿色天然，对燕子和人类零伤害。</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Product Features (Bento Grid Style) -->
+<section class="py-section-gap-desktop bg-primary text-on-primary" id="benefits">
+<div class="max-w-container-max mx-auto px-gutter">
+<div class="grid grid-cols-1 md:grid-cols-12 gap-6">
+<div class="md:col-span-8 bg-on-primary-fixed-variant p-10 rounded-3xl flex flex-col justify-between">
+<div>
+<span class="inline-block px-4 py-1 bg-secondary text-on-primary rounded-full text-sm mb-6">核心优势 01</span>
+<h2 class="font-display-lg text-display-lg mb-4">打造燕子最爱生态香气</h2>
+<p class="text-xl opacity-80 max-w-xl">模拟老燕屋的成熟生态气味，快速吸引新燕子入住，形成庞大种群。</p>
+</div>
+<div class="mt-8 flex gap-4">
+<span class="material-symbols-outlined text-4xl text-secondary-fixed">eco</span>
+<span class="material-symbols-outlined text-4xl text-secondary-fixed">mobile_friendly</span>
+</div>
+</div>
+<div class="md:col-span-4 bg-secondary p-10 rounded-3xl text-on-secondary">
+<span class="inline-block px-4 py-1 bg-primary text-on-primary rounded-full text-sm mb-6">核心优势 02</span>
+<h3 class="font-headline-md text-headline-md mb-4">强效降解亚硝酸盐</h3>
+<p class="opacity-90">利用高效菌株加速生物降解过程，从根源确保每一盏燕窝都符合出口标准。</p>
+</div>
+<div class="md:col-span-4 bg-surface-container-highest p-10 rounded-3xl text-primary">
+<span class="inline-block px-4 py-1 bg-primary text-on-primary rounded-full text-sm mb-6">核心优势 03</span>
+<h3 class="font-headline-md text-headline-md mb-4">100% 绿色天然安全</h3>
+<p class="text-on-surface-variant">不含任何人工色素和有害化学成分，纯天然萃取，通过多项生物安全检测。</p>
+</div>
+<div class="md:col-span-8 bg-white p-10 rounded-3xl text-primary flex items-center justify-between">
+<div class="max-w-md">
+<span class="inline-block px-4 py-1 bg-secondary text-white rounded-full text-sm mb-6">核心优势 04</span>
+<h3 class="font-headline-md text-headline-md mb-4">新手也能轻松操作</h3>
+<p class="text-on-surface-variant">配比简单，喷洒即用。无论是新燕屋主还是资深专家，都能实现专业级的生态维护。</p>
+</div>
+<div class="hidden lg:block w-32 h-32 bg-surface-container rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined text-6xl text-primary">touch_app</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- YouTube Section -->
+<section class="py-section-gap-desktop bg-surface-container-low" id="video">
+<div class="max-w-container-max mx-auto px-gutter text-center">
+<h2 class="font-display-lg text-display-lg text-primary mb-12">有关【语燕之约】的 youtube 视频</h2>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-10">
+<div class="aspect-video rounded-3xl overflow-hidden shadow-2xl bg-black">
+<iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen="" class="w-full h-full" frameborder="0" src="https://www.youtube.com/embed/KaxJbPQrdpg" title="YouTube video player"></iframe>
+</div>
+<div class="aspect-video rounded-3xl overflow-hidden shadow-2xl bg-black">
+<iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen="" class="w-full h-full" frameborder="0" src="https://www.youtube.com/embed/ZFr610CA-5w" title="YouTube video player"></iframe>
+</div>
+</div>
+</div>
+</section>
+<!-- Testimonials -->
+<section class="py-section-gap-desktop bg-white" id="testimonials">
+<div class="max-w-container-max mx-auto px-gutter">
+<div class="flex flex-col md:flex-row justify-between items-end mb-16 gap-4">
+<div class="max-w-xl">
+<h2 class="font-display-lg text-display-lg text-primary mb-4">真实案例分享</h2>
+<p class="text-xl text-on-surface-variant">听听那些使用了 EJS 燕宝菌的燕屋主怎么说。</p>
+</div>
+<div class="flex gap-4">
+<button class="w-12 h-12 rounded-full border border-outline flex items-center justify-center hover:bg-surface transition-colors">
+<span class="material-symbols-outlined">arrow_back</span>
+</button>
+<button class="w-12 h-12 rounded-full border border-outline flex items-center justify-center hover:bg-surface transition-colors">
+<span class="material-symbols-outlined">arrow_forward</span>
+</button>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+<!-- Testimonial 1 -->
+<div class="p-8 rounded-3xl bg-surface-container-low border border-outline-variant">
+<div class="flex gap-1 text-secondary mb-6">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<p class="text-lg italic mb-8 text-on-surface">"自从用了燕宝菌，我那间空了半年的燕屋终于有声音了！不到三个月，燕子入伙数量明显增加。"</p>
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-full bg-primary-fixed flex items-center justify-center text-primary font-bold">C</div>
+<div>
+<p class="font-bold">Chen Da Ge</p>
+<p class="text-sm text-on-surface-variant">霹雳州 燕屋主</p>
+</div>
+</div>
+</div>
+<!-- Testimonial 2 -->
+<div class="p-8 rounded-3xl bg-primary text-on-primary">
+<div class="flex gap-1 text-secondary-fixed mb-6">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<p class="text-lg italic mb-8 opacity-90">"对于出口燕窝来说，亚硝酸盐是个大难题。EJS 帮我们彻底解决了这个问题，燕窝质检合格率大大提升。"</p>
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-full bg-secondary-fixed flex items-center justify-center text-primary font-bold">L</div>
+<div>
+<p class="font-bold">Miss Lee</p>
+<p class="text-sm opacity-70">加工厂 负责人</p>
+</div>
+</div>
+</div>
+<!-- Testimonial 3 -->
+<div class="p-8 rounded-3xl bg-surface-container-low border border-outline-variant">
+<div class="flex gap-1 text-secondary mb-6">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<p class="text-lg italic mb-8 text-on-surface">"操作真的太简单了，我以前请人弄一次要好几千，现在自己动手，成本低效果还好。"</p>
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-full bg-primary-fixed flex items-center justify-center text-primary font-bold">H</div>
+<div>
+<p class="font-bold">Mr. Huang</p>
+<p class="text-sm text-on-surface-variant">新手燕农</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Pricing & Offer -->
+<section class="py-section-gap-desktop relative overflow-hidden" id="pricing">
+<div class="absolute inset-0 bg-primary -z-10"></div>
+
+<div class="max-w-container-max mx-auto px-gutter text-center relative z-10">
+<div class="bg-white/10 backdrop-blur-md p-12 md:p-20 rounded-[4rem] border border-white/20">
+<h2 class="font-display-lg text-display-lg text-secondary-fixed mb-6">生态维护大礼包</h2>
+<div class="text-6xl md:text-8xl font-black text-white mb-8">
+                    2瓶只需 <span class="text-orange-cta">RM100!</span>
+</div>
+<p class="text-xl text-white/80 mb-12 max-w-2xl mx-auto">
+                    现在下单，立即开始您的科学引燕之旅。改善燕屋生态，就在这一刻。
+                </p>
+<div class="flex flex-col items-center gap-6">
+<a class="orange-cta px-16 py-6 text-white font-extrabold rounded-2xl text-2xl flex items-center gap-4 shadow-2xl" href="https://wa.link/kgrch0" target="_blank">
+<span class="material-symbols-outlined text-4xl">shopping_cart</span>
+                        立即抢购 (WhatsApp)
+                    </a>
+<p class="text-white/60 flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">verified_user</span>
+                        100% 安全交易 &amp; 快速发货
+                    </p>
+</div>
+</div>
+</div>
+</section>
+<!-- Inquiry Form -->
+<section class="py-section-gap-desktop bg-surface" id="inquiry">
+<div class="max-w-container-max mx-auto px-gutter">
+<div class="flex flex-col lg:flex-row gap-16">
+<div class="lg:w-1/2">
+<h2 class="font-display-lg text-display-lg text-primary mb-6">获取专业咨询</h2>
+<p class="text-xl text-on-surface-variant mb-10 leading-relaxed">
+                        不论您是正在筹建燕屋，还是面临燕屋留不住燕子的困扰，我们的专家团队都将为您提供针对性的生物酶应用方案。
+                    </p>
+<div class="space-y-6">
+<div class="flex items-start gap-4">
+<div class="w-12 h-12 rounded-xl bg-secondary/10 text-secondary flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined">call</span>
+</div>
+<div>
+<h4 class="font-bold text-primary">咨询热线</h4>
+<p class="text-on-surface-variant">+6012-9286288 (EJS 亿佳)</p>
+</div>
+</div>
+<div class="flex items-start gap-4">
+<div class="w-12 h-12 rounded-xl bg-secondary/10 text-secondary flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined">mail</span>
+</div>
+<div>
+<h4 class="font-bold text-primary">官方邮箱</h4>
+<p class="text-on-surface-variant">ejsagrotechresources@gmail.com</p>
+</div>
+</div>
+</div>
+</div>
+<div class="lg:w-1/2 bg-white rounded-3xl shadow-xl overflow-hidden min-h-[600px]">
+<iframe data-tally-src="https://tally.so/embed/2EoyXD?alignLeft=1&amp;hideTitle=1&amp;transparentBackground=1&amp;dynamicHeight=1" frameborder="0" height="600" loading="lazy" marginheight="0" marginwidth="0" title="EJS Inquiry Form" width="100%"></iframe>
+<script>var d=document,w="https://tally.so/widgets/embed.js",v=function(){"undefined"!=typeof Tally?Tally.loadEmbeds():d.querySelectorAll("iframe[data-tally-src]:not([src])").forEach((function(e){e.src=e.dataset.tallySrc}))};if("undefined"!=typeof Tally)v();else if(d.querySelector('script[src="'+w+'"]')==null){var s=d.createElement("script");s.src=w,s.onload=v,s.onerror=v,d.body.appendChild(s)}</script>
+</div>
+</div>
+</div>
+</section>
+<!-- Footer -->
+<footer class="bg-primary text-on-primary w-full mt-section-gap-desktop">
+<div class="max-w-container-max mx-auto px-gutter py-16 grid grid-cols-1 md:grid-cols-4 gap-gutter">
+<div class="md:col-span-2">
+<div class="flex items-center gap-3 mb-6">
+<img alt="Logo" class="h-10 w-auto brightness-0 invert" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAotJKIqcVvChcEUeekYSJ_UPvBf8RnCLeDGgiogn2qU7BBsDt7NS3wqmf6BN6-zeMV5-fwHVuR-sfZ0Qao40_T4IhkNf3XPW1itq7e-H96Gz-DnmdHK99b35ftqwbWT6_2OrtV-cJai2261JH1DULnTYJRhSRPaA3e8bjAqa6l4U0jpsC_5A1vb6pDB5s5p5H8EjNszKcEwMWz410q9PjxPP0iP0H98QRabHEv01R-jGtI86y5fGwwPBjbhf8pCC028c2u5KBaQKWQ"/>
+<span class="font-headline-md text-headline-md text-secondary-fixed">EJS Enzyme</span>
+</div>
+<p class="text-surface-variant/80 max-w-sm mb-6">
+                    致力于通过先进的生物酶技术，为燕窝产业提供绿色、高效、科学的生态维护解决方案。
+                </p>
+<p class="text-surface-variant/80">
+                    EJS (亿佳) 燕屋咨询师：+6012-9286288<br/>
+                    客户服务热线：ejsagrotechresources@gmail.com
+                </p>
+</div>
+<div>
+<h4 class="font-bold text-white mb-6">快速链接</h4>
+<ul class="space-y-4">
+<li><a class="text-surface-variant/80 hover:text-white transition-opacity duration-200 hover:underline decoration-secondary-fixed underline-offset-4" href="#science">科学原理</a></li>
+<li><a class="text-surface-variant/80 hover:text-white transition-opacity duration-200 hover:underline decoration-secondary-fixed underline-offset-4" href="#benefits">产品优势</a></li>
+<li><a class="text-surface-variant/80 hover:text-white transition-opacity duration-200 hover:underline decoration-secondary-fixed underline-offset-4" href="#testimonials">客户评价</a></li>
+<li><a class="text-surface-variant/80 hover:text-white transition-opacity duration-200 hover:underline decoration-secondary-fixed underline-offset-4" href="#pricing">价格方案</a></li>
+</ul>
+</div>
+<div>
+<h4 class="font-bold text-white mb-6">法律合规</h4>
+<ul class="space-y-4">
+<li><a class="text-surface-variant/80 hover:text-white transition-opacity duration-200 hover:underline decoration-secondary-fixed underline-offset-4" href="#">Privacy Policy</a></li>
+<li><a class="text-surface-variant/80 hover:text-white transition-opacity duration-200 hover:underline decoration-secondary-fixed underline-offset-4" href="#">Terms of Service</a></li>
+<li><a class="text-surface-variant/80 hover:text-white transition-opacity duration-200 hover:underline decoration-secondary-fixed underline-offset-4" href="#">Distributor Portal</a></li>
+<li><a class="text-surface-variant/80 hover:text-white transition-opacity duration-200 hover:underline decoration-secondary-fixed underline-offset-4" href="#">Contact Us</a></li>
+</ul>
+</div>
+</div>
+<div class="border-t border-outline/20 py-8">
+<div class="max-w-container-max mx-auto px-gutter flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-surface-variant/60">
+<p>© 2024 EJS Bird's Nest Enzyme. Ecological Biological Solutions.</p>
+<div class="flex gap-6">
+<a class="hover:text-secondary-fixed" href="#">Facebook</a>
+<a class="hover:text-secondary-fixed" href="#">YouTube</a>
+<a class="hover:text-secondary-fixed" href="#">WhatsApp</a>
+</div>
+</div>
+</div>
+</footer>
+<script>
+        // Micro-interactions and effects
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Sticky Nav Shadow logic
+        window.addEventListener('scroll', () => {
+            const nav = document.querySelector('nav');
+            if (window.scrollY > 20) {
+                nav.classList.add('shadow-md');
+            } else {
+                nav.classList.remove('shadow-md');
+            }
+        });
+    </script>
+</body></html>
